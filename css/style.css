@@ -1,18 +1,31 @@
+/* ==========================================================================
+   Batch Notes — Cozy Animal Crossing-Inspired Baking Notebook Theme
+   Palette: Cream, Light Pink, Beige, and Warm Brown (Client Brief Spec)
+   ========================================================================== */
+
 :root {
-  --bg-cream: #faf5ee;
-  --surface-beige: #f3eadc;
-  --card-white: #fffdf9;
-  --accent-pink: #f4d6dc;
-  --accent-pink-hover: #ecc1ca;
-  --brown-dark: #3b241c;
-  --brown-mid: #6b4c3e;
-  --border-tan: #dccab6;
-  --status-green: #2e8b57;
-  --status-orange: #e07a22;
-  --status-red: #c93b3b;
+  --bg-cream: #fcf7ee;
+  --bg-cream-dot: #efe3d0;
+  --surface-beige: #f6ecdc;
+  --card-cream: #fffdf8;
+  --accent-pink: #f8d7df;
+  --accent-pink-deep: #efaec0;
+  --accent-pink-light: #fdf0f3;
+  --brown-dark: #4a2e22;
+  --brown-mid: #7a5646;
+  --border-tan: #dec9b2;
+  --shadow-tan: #cbb298;
+
+  /* Baking Status Colors (Client Brief Spec) */
+  --status-green: #43a067;
+  --status-orange: #ec8b33;
+  --status-red: #d94e4e;
+
   --error-bg: #fdeaea;
-  --success-bg: #eaf6ee;
-  --radius: 10px;
+  --success-bg: #e7f6ec;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
 }
 
 *,
@@ -23,17 +36,20 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Quicksand", "Nunito", "Varela Round", ui-rounded, "Hiragino Maru Gothic ProN", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background-color: var(--bg-cream);
+  /* Subtle cozy gingham/dot notebook background */
+  background-image: radial-gradient(var(--bg-cream-dot) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
   color: var(--brown-dark);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .container {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 1.1rem;
 }
 
 .hidden {
@@ -49,42 +65,57 @@ body {
   white-space: nowrap;
 }
 
-/* Visible keyboard focus */
+/* Chunky, unmistakable keyboard focus ring */
 :focus-visible {
-  outline: 3px solid var(--brown-dark);
-  outline-offset: 2px;
+  outline: 3px dashed var(--brown-dark);
+  outline-offset: 3px;
 }
 
-/* Header */
+/* Header — Cozy Bulletin Board Banner */
 .site-header {
   background-color: var(--accent-pink);
-  border-bottom: 2px solid var(--border-tan);
-  padding: 1.5rem 0;
-  margin-bottom: 1.5rem;
+  border-bottom: 3px solid var(--border-tan);
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 5px 0 var(--shadow-tan);
+  padding: 1.65rem 0 1.85rem;
+  margin-bottom: 2rem;
 }
 
 .site-header h1 {
-  margin: 0 0 0.25rem;
-  font-size: 1.85rem;
+  margin: 0 0 0.35rem;
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Little decorative baking charm next to title */
+.site-header h1::before {
+  content: "🧁";
+  font-size: 1.75rem;
 }
 
 .subtitle {
   margin: 0;
   color: var(--brown-mid);
-  font-size: 0.98rem;
+  font-size: 1rem;
+  font-weight: 600;
+  max-width: 68ch;
 }
 
 /* Responsive Workspace Grid */
 .workspace-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
-  padding-bottom: 3rem;
+  gap: 1.75rem;
+  padding-bottom: 3.5rem;
 }
 
 @media (min-width: 860px) {
   .workspace-grid {
-    grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+    grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr);
     align-items: start;
   }
 
@@ -94,13 +125,14 @@ body {
   }
 }
 
-/* Panels */
+/* Panels — Soft Rounded Notebook Cards with 3D Tactile Bottom Edge */
 .panel {
   background-color: var(--surface-beige);
-  border: 1px solid var(--border-tan);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-bottom: 1.5rem;
+  border: 2.5px solid var(--border-tan);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 5px 0 var(--shadow-tan);
+  padding: 1.4rem;
+  margin-bottom: 1.75rem;
 }
 
 .section-header {
@@ -108,57 +140,88 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.1rem;
 }
 
 .section-header h2,
 .form-panel h2 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  background-color: var(--accent-pink-light);
+  border: 2px solid var(--accent-pink-deep);
+  padding: 0.3rem 0.95rem;
+  border-radius: var(--radius-pill);
+  display: inline-block;
 }
 
 .form-panel h2 {
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 /* Forms & Inputs */
 .field-group {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  margin-bottom: 0.85rem;
+  gap: 0.35rem;
+  margin-bottom: 0.95rem;
 }
 
 label,
 legend {
-  font-weight: 600;
-  font-size: 0.9rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--brown-dark);
+}
+
+legend {
+  background-color: var(--card-cream);
+  border: 2px solid var(--border-tan);
+  border-radius: var(--radius-pill);
+  padding: 0.15rem 0.75rem;
 }
 
 input[type="text"],
 textarea,
 select {
   width: 100%;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--border-tan);
-  border-radius: 6px;
-  background-color: var(--card-white);
+  padding: 0.65rem 0.9rem;
+  border: 2px solid var(--border-tan);
+  border-radius: var(--radius-md);
+  background-color: var(--card-cream);
   color: var(--brown-dark);
   font: inherit;
   font-size: 0.95rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: #a68b77;
+  font-weight: 500;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--brown-mid);
+  box-shadow: 0 0 0 3px var(--accent-pink);
+  outline: none;
 }
 
 .dynamic-fieldset {
-  border: 1px dashed var(--border-tan);
-  border-radius: 8px;
-  padding: 0.85rem;
-  margin: 0 0 1rem;
+  background-color: rgba(255, 253, 248, 0.55);
+  border: 2px dashed var(--border-tan);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+  margin: 0 0 1.1rem;
 }
 
 .ingredient-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 @media (min-width: 600px) {
@@ -168,47 +231,63 @@ select {
 }
 
 .instruction-row {
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
 }
 
-/* Buttons */
+/* Tactile Bouncy Animal Crossing Pill Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 1rem;
-  border-radius: 6px;
-  border: 1px solid var(--brown-dark);
+  gap: 0.35rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--brown-dark);
   font: inherit;
-  font-weight: 600;
+  font-weight: 800;
   font-size: 0.92rem;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  box-shadow: 0 3px 0 var(--brown-dark);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--brown-dark);
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--brown-dark);
 }
 
 .btn-primary {
   background-color: var(--brown-dark);
-  color: var(--card-white);
+  color: var(--card-cream);
+  box-shadow: 0 3px 0 #26160f;
 }
 
 .btn-primary:hover {
   background-color: var(--brown-mid);
+  box-shadow: 0 4px 0 #26160f;
 }
 
 .btn-secondary {
   background-color: var(--accent-pink);
   color: var(--brown-dark);
-  border-color: var(--border-tan);
+  border-color: var(--brown-mid);
+  box-shadow: 0 3px 0 var(--brown-mid);
 }
 
 .btn-secondary:hover {
-  background-color: var(--accent-pink-hover);
+  background-color: var(--accent-pink-deep);
 }
 
 .btn-danger-outline {
-  background-color: transparent;
+  background-color: var(--card-cream);
   color: var(--status-red);
   border-color: var(--status-red);
+  box-shadow: 0 3px 0 var(--status-red);
 }
 
 .btn-danger-outline:hover {
@@ -216,8 +295,8 @@ select {
 }
 
 .btn-sm {
-  padding: 0.35rem 0.7rem;
-  font-size: 0.85rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.84rem;
 }
 
 .btn-full {
@@ -228,53 +307,60 @@ select {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
-/* Feedback & Empty States */
+/* Feedback & Empty States — Speech Bubble Banners */
 .feedback-msg {
-  margin: 0.25rem 0 0;
-  padding: 0.45rem 0.7rem;
-  border-radius: 6px;
+  margin: 0.3rem 0 0;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .error-msg {
   background-color: var(--error-bg);
   color: var(--status-red);
-  border: 1px solid var(--status-red);
+  border: 2px solid var(--status-red);
 }
 
 .success-msg {
   background-color: var(--success-bg);
   color: var(--status-green);
-  border: 1px solid var(--status-green);
+  border: 2px solid var(--status-green);
 }
 
 .empty-state {
-  background-color: var(--card-white);
-  border: 1px dashed var(--border-tan);
-  border-radius: 8px;
-  padding: 1.25rem;
+  background-color: var(--card-cream);
+  border: 2.5px dashed var(--border-tan);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.25rem;
   text-align: center;
   color: var(--brown-mid);
+  font-weight: 700;
   margin: 0;
 }
 
-/* Recipe Cards */
+/* Recipe Cards — Rounded Stationary Index Cards */
 .recipe-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
 .recipe-card {
-  background-color: var(--card-white);
-  border: 1px solid var(--border-tan);
-  border-left: 5px solid var(--accent-pink-hover);
-  border-radius: 8px;
-  padding: 1rem;
+  background-color: var(--card-cream);
+  border: 2.5px solid var(--border-tan);
+  border-top: 8px solid var(--accent-pink-deep);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 0 var(--shadow-tan);
+  padding: 1.1rem 1.15rem;
+  transition: transform 0.15s ease;
+}
+
+.recipe-card:hover {
+  transform: translateY(-2px);
 }
 
 .card-top {
@@ -285,8 +371,9 @@ select {
 }
 
 .card-title {
-  margin: 0 0 0.25rem;
-  font-size: 1.15rem;
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+  font-weight: 800;
 }
 
 .title-modal-trigger {
@@ -294,13 +381,12 @@ select {
   border: none;
   padding: 0;
   font: inherit;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--brown-dark);
   text-align: left;
   cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--accent-pink-hover);
-  text-underline-offset: 3px;
+  text-decoration: underline wavy var(--accent-pink-deep) 2px;
+  text-underline-offset: 4px;
 }
 
 .title-modal-trigger:hover {
@@ -310,28 +396,41 @@ select {
 .card-desc {
   margin: 0;
   color: var(--brown-mid);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
+  font-weight: 500;
 }
 
 .card-controls {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.45rem;
   flex-shrink: 0;
 }
 
 .icon-btn {
-  background-color: var(--surface-beige);
-  border: 1px solid var(--border-tan);
-  border-radius: 6px;
-  width: 34px;
-  height: 34px;
+  background-color: var(--accent-pink-light);
+  border: 2px solid var(--border-tan);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   color: var(--brown-dark);
-  font-weight: 700;
+  font-weight: 800;
+  box-shadow: 0 2px 0 var(--shadow-tan);
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--accent-pink);
+  transform: translateY(-1px);
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 .menu-wrapper {
@@ -341,14 +440,15 @@ select {
 .card-dropdown {
   position: absolute;
   right: 0;
-  top: calc(100% + 4px);
-  background-color: var(--card-white);
-  border: 1px solid var(--border-tan);
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(59, 36, 28, 0.12);
-  min-width: 185px;
+  top: calc(100% + 6px);
+  background-color: var(--card-cream);
+  border: 2px solid var(--border-tan);
+  border-radius: var(--radius-md);
+  box-shadow: 0 5px 0 var(--shadow-tan);
+  min-width: 195px;
   z-index: 10;
   overflow: hidden;
+  padding: 0.25rem;
 }
 
 .dropdown-item {
@@ -357,44 +457,52 @@ select {
   text-align: left;
   background: none;
   border: none;
-  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
   font: inherit;
   font-size: 0.88rem;
+  font-weight: 700;
   cursor: pointer;
   color: var(--brown-dark);
 }
 
 .dropdown-item:hover {
-  background-color: var(--surface-beige);
+  background-color: var(--accent-pink-light);
 }
 
 .delete-card-btn {
   color: var(--status-red);
 }
 
-/* Status & Stars */
+/* Status Pill & Chunky Star Ratings */
 .card-meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 0.85rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--surface-beige);
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 2px dotted var(--border-tan);
 }
 
 .status-control {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
+  background-color: var(--bg-cream);
+  border: 2px solid var(--border-tan);
+  border-radius: var(--radius-pill);
+  padding: 0.2rem 0.65rem;
 }
 
 .status-dot {
-  width: 12px;
-  height: 12px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background-color: var(--border-tan);
+  border: 2px solid var(--card-cream);
+  box-shadow: 0 0 0 1.5px var(--brown-mid);
   flex-shrink: 0;
 }
 
@@ -411,65 +519,95 @@ select {
 }
 
 .status-select {
-  padding: 0.3rem 0.5rem;
+  border: none;
+  background: transparent;
+  padding: 0.2rem 0.25rem;
   font-size: 0.85rem;
+  font-weight: 700;
   width: auto;
+}
+
+.status-select:focus {
+  box-shadow: none;
 }
 
 .star-rating {
   display: inline-flex;
-  gap: 0.15rem;
+  gap: 0.1rem;
+  background-color: var(--accent-pink-light);
+  border: 2px solid var(--accent-pink);
+  border-radius: var(--radius-pill);
+  padding: 0.15rem 0.55rem;
 }
 
 .star-btn {
   background: none;
   border: none;
-  padding: 0.1rem 0.2rem;
-  font-size: 1.2rem;
+  padding: 0.05rem 0.2rem;
+  font-size: 1.25rem;
   cursor: pointer;
-  color: #c5a880;
+  color: #cbb298;
+  transition: transform 0.12s ease;
+}
+
+.star-btn:hover {
+  transform: scale(1.25) rotate(-6deg);
 }
 
 .star-btn.active {
-  color: #d98218;
+  color: #f09c2b;
+  text-shadow: 0 1px 0 var(--brown-dark);
 }
 
 /* Card Expanded Details */
 .card-details {
-  margin-top: 0.9rem;
+  margin-top: 0.95rem;
   padding-top: 0.85rem;
-  border-top: 1px dashed var(--border-tan);
-  font-size: 0.92rem;
+  border-top: 2px dashed var(--border-tan);
+  font-size: 0.94rem;
 }
 
 .card-details h4 {
-  margin: 0.65rem 0 0.3rem;
+  margin: 0.7rem 0 0.35rem;
   font-size: 0.92rem;
-  color: var(--brown-mid);
+  font-weight: 800;
+  color: var(--brown-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .detail-list {
   margin: 0;
-  padding-left: 1.25rem;
+  padding-left: 1.3rem;
+}
+
+.detail-list li {
+  margin-bottom: 0.25rem;
 }
 
 .ing-note {
   color: var(--brown-mid);
   font-style: italic;
+  background-color: var(--accent-pink-light);
+  padding: 0.05rem 0.45rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
 }
 
 .general-note-text {
   margin: 0;
   background-color: var(--bg-cream);
-  padding: 0.55rem 0.75rem;
-  border-radius: 6px;
+  border: 2px solid var(--border-tan);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
 }
 
-/* Shopping List */
+/* Shopping List — Cute Pocket Checklist */
 .shopping-inputs {
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr;
-  gap: 0.5rem;
+  grid-template-columns: 1.4fr 0.85fr;
+  gap: 0.55rem;
 }
 
 .shopping-form .btn-full {
@@ -478,11 +616,11 @@ select {
 
 .shopping-list {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 1.1rem 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .shopping-item {
@@ -490,40 +628,51 @@ select {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--card-white);
-  border: 1px solid var(--border-tan);
-  border-radius: 6px;
-  padding: 0.5rem 0.7rem;
+  background-color: var(--card-cream);
+  border: 2px solid var(--border-tan);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 0 var(--shadow-tan);
+  padding: 0.5rem 0.65rem 0.5rem 1rem;
   font-size: 0.92rem;
+  font-weight: 600;
 }
 
 .remove-item-btn {
-  background: none;
-  border: 1px solid transparent;
+  background-color: var(--error-bg);
+  border: 1.5px solid var(--status-red);
   color: var(--status-red);
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
-  padding: 0.2rem 0.45rem;
-  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.1s ease;
 }
 
 .remove-item-btn:hover {
-  background-color: var(--error-bg);
+  transform: scale(1.1);
 }
 
-/* Modal */
+/* Larger Recipe Modal — Speech Bubble Pop-up */
 .recipe-modal {
-  border: 2px solid var(--border-tan);
-  border-radius: var(--radius);
-  background-color: var(--card-white);
+  border: 3px solid var(--border-tan);
+  border-top: 10px solid var(--accent-pink-deep);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 0 var(--brown-dark);
+  background-color: var(--card-cream);
   color: var(--brown-dark);
   max-width: 600px;
   width: calc(100% - 2rem);
-  padding: 1.5rem;
+  padding: 1.6rem;
 }
 
 .recipe-modal::backdrop {
-  background-color: rgba(59, 36, 28, 0.55);
+  background-color: rgba(74, 46, 34, 0.55);
+  backdrop-filter: blur(2px);
 }
 
 .modal-header {
@@ -532,8 +681,12 @@ select {
   align-items: center;
   gap: 1rem;
   margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px dotted var(--border-tan);
 }
 
 .modal-header h2 {
   margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
 }
