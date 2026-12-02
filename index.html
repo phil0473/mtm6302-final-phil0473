@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch Notes — Digital Baking Notebook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Batch Notes</h1>
+      <p class="subtitle">Your digital baking notebook for saving recipes, tracking batch tweaks, rating results, and organizing grocery runs.</p>
+    </div>
+  </header>
+
+  <main class="container workspace-grid">
+    <!-- LEFT / MAIN COLUMN: Add Experiment Form + Recipe Cards -->
+    <div class="main-column">
+      <!-- F1: Create and Save a Recipe -->
+      <section class="panel form-panel" aria-labelledby="add-recipe-heading">
+        <h2 id="add-recipe-heading">Add Baking Experiment</h2>
+        <form id="recipe-form" novalidate>
+          <div class="field-group">
+            <label for="recipe-title">Dessert Title <span aria-hidden="true">*</span></label>
+            <input type="text" id="recipe-title" name="title" placeholder="e.g., Chocolate Brownies" required>
+            <p id="recipe-title-error" class="feedback-msg error-msg hidden" role="alert">Please enter a dessert title before saving.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="recipe-description">Short Description</label>
+            <input type="text" id="recipe-description" name="description" placeholder="e.g., Fudgy cocoa batch testing an extra egg">
+          </div>
+
+          <fieldset class="dynamic-fieldset">
+            <legend>Ingredients &amp; Notes</legend>
+            <div id="ingredients-container" class="dynamic-rows">
+              <div class="ingredient-row">
+                <div class="field-group">
+                  <label for="ing-name-1">Ingredient</label>
+                  <input type="text" id="ing-name-1" name="ingredientName" placeholder="e.g., Large eggs">
+                </div>
+                <div class="field-group">
+                  <label for="ing-amount-1">Amount</label>
+                  <input type="text" id="ing-amount-1" name="ingredientAmount" placeholder="e.g., 4">
+                </div>
+                <div class="field-group">
+                  <label for="ing-note-1">Ingredient Note</label>
+                  <input type="text" id="ing-note-1" name="ingredientNote" placeholder="e.g., Use 4 eggs instead of 3">
+                </div>
+              </div>
+            </div>
+            <button type="button" id="add-ingredient-btn" class="btn btn-secondary btn-sm">+ Add Ingredient</button>
+          </fieldset>
+
+          <fieldset class="dynamic-fieldset">
+            <legend>Baking Instructions</legend>
+            <div id="instructions-container" class="dynamic-rows">
+              <div class="instruction-row">
+                <label for="step-1">Step 1</label>
+                <input type="text" id="step-1" name="instructionStep" placeholder="e.g., Preheat oven to 350°F and line an 8x8 pan">
+              </div>
+            </div>
+            <button type="button" id="add-step-btn" class="btn btn-secondary btn-sm">+ Add Step</button>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="recipe-notes">General Baking Notes</label>
+            <textarea id="recipe-notes" name="generalNotes" rows="3" placeholder="e.g., Bake for five minutes less next time."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Recipe</button>
+            <p id="recipe-save-feedback" class="feedback-msg success-msg hidden" role="status">Recipe saved.</p>
+          </div>
+        </form>
+      </section>
+
+      <!-- Recipe Cards Collection -->
+      <section class="panel recipes-panel" aria-labelledby="recipes-heading">
+        <div class="section-header">
+          <h2 id="recipes-heading">Saved Experiments</h2>
+          <button type="button" id="clear-recipes-btn" class="btn btn-danger-outline btn-sm">Clear Recipes</button>
+        </div>
+
+        <!-- Empty State (hidden when representative cards are displayed) -->
+        <p id="recipes-empty-msg" class="empty-state hidden">No experiments yet. Add your first baking experiment!</p>
+
+        <!-- Representative Normal Cards -->
+        <div id="recipe-list" class="recipe-list">
+          <!-- Card 1: Collapsed Representative Example -->
+          <article class="recipe-card" data-id="rec_sample_1">
+            <div class="card-top">
+              <div class="card-title-group">
+                <h3 class="card-title">
+                  <button type="button" class="title-modal-trigger" aria-label="Open full view for Chocolate Brownies">Chocolate Brownies</button>
+                </h3>
+                <p class="card-desc">Fudgy dark chocolate batch testing an extra egg for chewiness.</p>
+              </div>
+
+              <div class="card-controls">
+                <button type="button" class="icon-btn expand-btn" aria-expanded="false" aria-label="Show recipe details">▼</button>
+                <div class="menu-wrapper">
+                  <button type="button" class="icon-btn menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="Recipe options">⋮</button>
+                  <div class="card-dropdown hidden" role="menu">
+                    <button type="button" class="dropdown-item edit-card-btn" role="menuitem">Edit Title / Description</button>
+                    <button type="button" class="dropdown-item delete-card-btn" role="menuitem">Delete Recipe</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-meta">
+              <!-- F3: Baking Status -->
+              <div class="status-control">
+                <span class="status-dot status-in-progress" aria-hidden="true"></span>
+                <label for="status-rec_sample_1" class="sr-only">Baking Status</label>
+                <select id="status-rec_sample_1" class="status-select">
+                  <option value="">No status</option>
+                  <option value="In Progress" selected>In Progress</option>
+                  <option value="Successful">Successful</option>
+                  <option value="Needs Improvement">Needs Improvement</option>
+                </select>
+              </div>
+
+              <!-- F2: 1-5 Star Rating -->
+              <div class="star-rating" role="group" aria-label="Recipe rating: 3 out of 5 stars">
+                <button type="button" class="star-btn active" data-star="1" aria-label="Rate 1 star">★</button>
+                <button type="button" class="star-btn active" data-star="2" aria-label="Rate 2 stars">★</button>
+                <button type="button" class="star-btn active" data-star="3" aria-label="Rate 3 stars">★</button>
+                <button type="button" class="star-btn" data-star="4" aria-label="Rate 4 stars">☆</button>
+                <button type="button" class="star-btn" data-star="5" aria-label="Rate 5 stars">☆</button>
+              </div>
+            </div>
+
+            <!-- Collapsible Details Drawer (hidden by default) -->
+            <div class="card-details hidden">
+              <h4>Ingredients</h4>
+              <ul class="detail-list">
+                <li><strong>Eggs</strong> — 4 large <span class="ing-note">(Note: Use 4 eggs instead of 3.)</span></li>
+                <li><strong>All-purpose flour</strong> — 1 cup</li>
+              </ul>
+              <h4>Instructions</h4>
+              <ol class="detail-list">
+                <li>Preheat oven to 350°F and line an 8x8 baking pan.</li>
+                <li>Whisk melted butter, sugar, and eggs, then fold in dry ingredients.</li>
+              </ol>
+              <h4>General Notes</h4>
+              <p class="general-note-text">Bake for five minutes less next time.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Expanded Representative Example showing Successful + 5 Stars -->
+          <article class="recipe-card is-expanded" data-id="rec_sample_2">
+            <div class="card-top">
+              <div class="card-title-group">
+                <h3 class="card-title">
+                  <button type="button" class="title-modal-trigger" aria-label="Open full view for Vanilla Cupcakes">Vanilla Cupcakes</button>
+                </h3>
+                <p class="card-desc">Soft bakery-style vanilla bean cupcakes with whipped buttercream.</p>
+              </div>
+
+              <div class="card-controls">
+                <button type="button" class="icon-btn expand-btn" aria-expanded="true" aria-label="Hide recipe details">▲</button>
+                <div class="menu-wrapper">
+                  <button type="button" class="icon-btn menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="Recipe options">⋮</button>
+                  <div class="card-dropdown hidden" role="menu">
+                    <button type="button" class="dropdown-item edit-card-btn" role="menuitem">Edit Title / Description</button>
+                    <button type="button" class="dropdown-item delete-card-btn" role="menuitem">Delete Recipe</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-meta">
+              <div class="status-control">
+                <span class="status-dot status-successful" aria-hidden="true"></span>
+                <label for="status-rec_sample_2" class="sr-only">Baking Status</label>
+                <select id="status-rec_sample_2" class="status-select">
+                  <option value="">No status</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Successful" selected>Successful</option>
+                  <option value="Needs Improvement">Needs Improvement</option>
+                </select>
+              </div>
+
+              <div class="star-rating" role="group" aria-label="Recipe rating: 5 out of 5 stars">
+                <button type="button" class="star-btn active" data-star="1" aria-label="Rate 1 star">★</button>
+                <button type="button" class="star-btn active" data-star="2" aria-label="Rate 2 stars">★</button>
+                <button type="button" class="star-btn active" data-star="3" aria-label="Rate 3 stars">★</button>
+                <button type="button" class="star-btn active" data-star="4" aria-label="Rate 4 stars">★</button>
+                <button type="button" class="star-btn active" data-star="5" aria-label="Rate 5 stars">★</button>
+              </div>
+            </div>
+
+            <div class="card-details">
+              <h4>Ingredients</h4>
+              <ul class="detail-list">
+                <li><strong>Cake flour</strong> — 1 ½ cups <span class="ing-note">(Note: Sifted twice for lighter crumb.)</span></li>
+                <li><strong>Vanilla bean paste</strong> — 1 tbsp</li>
+              </ul>
+              <h4>Instructions</h4>
+              <ol class="detail-list">
+                <li>Cream room-temperature butter and caster sugar for 4 minutes.</li>
+                <li>Bake at 350°F for 18 minutes until a toothpick comes out clean.</li>
+              </ol>
+              <h4>General Notes</h4>
+              <p class="general-note-text">Best batch so far—keep exact bake time.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT / SIDEBAR COLUMN: Shopping List -->
+    <aside class="sidebar-column" aria-labelledby="shopping-heading">
+      <section class="panel shopping-panel">
+        <div class="section-header">
+          <h2 id="shopping-heading">Shopping List</h2>
+          <button type="button" id="clear-shopping-btn" class="btn btn-danger-outline btn-sm">Clear List</button>
+        </div>
+
+        <form id="shopping-form" class="shopping-form" novalidate>
+          <div class="shopping-inputs">
+            <div class="field-group">
+              <label for="shopping-item-name">Ingredient <span aria-hidden="true">*</span></label>
+              <input type="text" id="shopping-item-name" name="itemName" placeholder="e.g., All-purpose flour" required>
+            </div>
+            <div class="field-group qty-field">
+              <label for="shopping-item-qty">Quantity</label>
+              <input type="text" id="shopping-item-qty" name="itemQty" placeholder="e.g., 1 bag">
+            </div>
+          </div>
+          <p id="shopping-error" class="feedback-msg error-msg hidden" role="alert">Please enter an ingredient name.</p>
+          <button type="submit" class="btn btn-primary btn-full">Add to Shopping List</button>
+        </form>
+
+        <!-- Empty State (hidden when items exist) -->
+        <p id="shopping-empty-msg" class="empty-state hidden">Your shopping list is empty.</p>
+
+        <!-- Representative Shopping Items -->
+        <ul id="shopping-list" class="shopping-list">
+          <li class="shopping-item" data-id="shop_1">
+            <span><strong>All-purpose flour</strong> — 1 bag</span>
+            <button type="button" class="remove-item-btn" aria-label="Remove All-purpose flour from shopping list">✕</button>
+          </li>
+          <li class="shopping-item" data-id="shop_2">
+            <span><strong>Dark chocolate chips</strong> — 2 packs</span>
+            <button type="button" class="remove-item-btn" aria-label="Remove Dark chocolate chips from shopping list">✕</button>
+          </li>
+          <li class="shopping-item" data-id="shop_3">
+            <span><strong>Large eggs</strong> — 1 dozen</span>
+            <button type="button" class="remove-item-btn" aria-label="Remove Large eggs from shopping list">✕</button>
+          </li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <!-- F5: Larger Recipe View Modal -->
+  <dialog id="recipe-modal" class="recipe-modal" aria-labelledby="modal-recipe-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-recipe-title">Chocolate Brownies</h2>
+        <button type="button" id="close-modal-btn" class="icon-btn" aria-label="Close recipe view">✕</button>
+      </div>
+      <div id="modal-recipe-body" class="modal-body">
+        <p class="card-desc">Fudgy dark chocolate batch testing an extra egg for chewiness.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
